@@ -1,0 +1,397 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09070b">
+  <meta name="description" content="Directorio y agenda de profesionales ZenPause">
+
+  <title>Profesionales | ZenPause</title>
+
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body data-page="profesionales">
+
+<header class="top">
+  <a class="brand" href="inicio.html">
+    <img src="../assets/logo.png" alt="ZenPause">
+  </a>
+
+  <button class="hamb" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+  <nav id="nav" aria-label="Navegación principal">
+    <a href="inicio.html">Inicio</a>
+    <a href="enfoque.html">Enfoque</a>
+    <a href="estadisticas.html">Estadísticas</a>
+    <a href="comunidad.html">Foro</a>
+    <a class="active" href="profesionales.html" data-common-only>Profesionales</a>
+    <a href="soporte.html">Soporte</a>
+    <a class="nav-install" href="instalar.html">Instalar app</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="btn ghost btn-small install-header" id="installHeader">Instalar app</button>
+
+    <div class="auth-actions">
+      <button class="btn ghost" data-open-auth="user" data-mode="login">Iniciar sesión</button>
+      <button class="btn primary" data-open-auth="user" data-mode="register">Registrarme</button>
+    </div>
+
+    <div class="user-actions hidden">
+      <a class="user-chip" href="perfil.html">
+        <span class="avatar" data-avatar>U</span>
+        <span data-user-name>Mi perfil</span>
+      </a>
+      <button class="btn ghost btn-small" data-logout>Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- PRESENTACIÓN -->
+  <section class="wrap section page-intro pro-hero" data-common-only>
+    <p class="eyebrow">— RED DE ACOMPAÑAMIENTO</p>
+
+    <h1>Encontrá orientación para tu <em>bienestar digital.</em></h1>
+
+    <p class="lead">
+      Conocé profesionales que acompañan procesos de organización,
+      hábitos saludables, concentración y uso consciente de la tecnología.
+    </p>
+
+    <div class="actions">
+      <button class="btn primary" data-open-auth="pro" data-mode="register">
+        Quiero registrarme como profesional
+      </button>
+      <button class="btn ghost" data-open-auth="pro" data-mode="login">
+        Ingresar como profesional
+      </button>
+    </div>
+
+    <div class="pro-trust-points">
+      <span>✓ Perfiles revisados</span>
+      <span>✓ Agenda visible</span>
+      <span>✓ Solicitud de turnos</span>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS DEL DIRECTORIO -->
+  <section class="wrap pro-benefits-section" data-common-only>
+    <div class="pro-benefits">
+
+      <article class="panel pro-benefit-card">
+        <span class="pro-benefit-icon">✦</span>
+        <h3>Orientación profesional</h3>
+        <p>
+          Encontrá especialistas que pueden acompañarte
+          en la construcción de hábitos digitales saludables.
+        </p>
+      </article>
+
+      <article class="panel pro-benefit-card">
+        <span class="pro-benefit-icon">◷</span>
+        <h3>Agenda organizada</h3>
+        <p>
+          Consultá los días disponibles y solicitá
+          un turno según los horarios publicados.
+        </p>
+      </article>
+
+      <article class="panel pro-benefit-card">
+        <span class="pro-benefit-icon">♡</span>
+        <h3>Acompañamiento</h3>
+        <p>
+          Accedé a espacios de orientación para trabajar
+          tu concentración y bienestar digital.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- DIRECTORIO -->
+  <section class="wrap content-wrap professionals-page" data-common-only>
+
+    <div class="pro-section-heading">
+      <div>
+        <p class="eyebrow">— DIRECTORIO</p>
+        <h2>Profesionales disponibles</h2>
+        <p class="muted">
+          Los profesionales aparecen automáticamente cuando completan sus datos y horarios de atención.
+        </p>
+      </div>
+      <span class="pro-count">0 profesionales disponibles</span>
+    </div>
+
+    <div class="pro-directory-tools">
+      <input id="proDirectorySearch" type="search"
+        placeholder="Buscar por nombre o especialidad"
+        aria-label="Buscar profesional">
+
+      <select id="proDirectoryFilter" aria-label="Filtrar especialidad">
+        <option value="all">Todas las especialidades</option>
+      </select>
+    </div>
+
+    <div class="cards professional-cards" aria-live="polite">
+      <article class="panel empty-directory">
+        <b>Directorio profesional</b>
+        <p class="muted">Los perfiles completos aparecerán aquí automáticamente.</p>
+      </article>
+    </div>
+
+    <!-- SOLICITAR TURNO -->
+    <article id="agendar-turno" class="panel form pro-booking-panel">
+      <span class="tag">AGENDA DE SESIONES</span>
+      <h2>Solicitar un turno</h2>
+
+      <p class="muted">
+        Elegí un profesional, un día y un horario habilitado.
+        Los horarios ya solicitados o confirmados no se podrán volver a reservar.
+      </p>
+
+      <form id="bookingForm">
+
+        <label>
+          Profesional
+          <select id="proSelect" required>
+            <option value="">Cargando profesionales…</option>
+          </select>
+        </label>
+
+        <p id="proScheduleInfo" class="muted pro-schedule-info"></p>
+
+        <div class="booking-step">
+          <span class="booking-step-number">1</span>
+          <div>
+            <b>Elegí un día</b>
+            <small>Solo se habilitan los días de atención publicados.</small>
+          </div>
+        </div>
+
+        <div id="proDaysGrid" class="days-grid"
+          role="group" aria-label="Días de atención"></div>
+
+        <div id="proSlotsWrap" class="hidden">
+          <div class="booking-step">
+            <span class="booking-step-number">2</span>
+            <div>
+              <b>Elegí un horario</b>
+              <small>Los espacios ocupados aparecen deshabilitados.</small>
+            </div>
+          </div>
+
+          <div id="proSlotsRow" class="slots-row"></div>
+        </div>
+
+        <div class="formrow">
+          <label>
+            Tu nombre
+            <input id="bookName" required autocomplete="name"
+              placeholder="Nombre y apellido">
+          </label>
+
+          <label>
+            Tu correo
+            <input id="bookEmail" type="email" required autocomplete="email"
+              placeholder="tu@correo.com">
+          </label>
+        </div>
+
+        <button type="submit" class="btn primary">
+          Enviar solicitud de turno
+        </button>
+
+        <div id="bookingMsg" class="booking-confirmation hidden"
+          role="status" aria-live="polite"></div>
+      </form>
+    </article>
+
+    <p class="muted fineprint pro-disclaimer">
+      ZenPause facilita el contacto y la organización de turnos;
+      no reemplaza la atención profesional ni los servicios de emergencia.
+    </p>
+  </section>
+
+  <!-- PANEL PROFESIONAL -->
+  <section class="wrap section pro-workspace hidden" data-pro-only>
+
+    <div class="pro-workspace-head">
+      <div>
+        <p class="eyebrow">— ESPACIO PROFESIONAL</p>
+        <h1>Hola, <span id="proWelcomeName">profesional</span></h1>
+        <p class="lead">
+          Gestioná tu perfil, revisá solicitudes y mantené tu agenda al día.
+        </p>
+      </div>
+
+      <span class="pro-status-pill"><i></i> Estado del perfil</span>
+    </div>
+
+    <div class="pro-kpi-grid">
+      <article class="pro-kpi">
+        <span>Solicitudes recibidas</span>
+        <strong id="proTotalBookings">0</strong>
+        <small>Total de solicitudes</small>
+      </article>
+
+      <article class="pro-kpi">
+        <span>Turnos activos</span>
+        <strong id="proUpcomingBookings">0</strong>
+        <small>Pendientes y confirmados</small>
+      </article>
+
+      <article class="pro-kpi">
+        <span>Días de atención</span>
+        <strong id="proWorkingDays">0</strong>
+        <small>En tu agenda</small>
+      </article>
+
+      <article class="pro-kpi">
+        <span>Horarios publicados</span>
+        <strong id="proPublishedSlots">0</strong>
+        <small>Por día de atención</small>
+      </article>
+    </div>
+
+    <div class="pro-workspace-grid">
+
+      <article class="panel pro-agenda-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">— GESTIÓN DE CITAS</p>
+            <h2>Solicitudes recibidas</h2>
+          </div>
+          <span class="tag">MI AGENDA</span>
+        </div>
+
+        <div id="proAppointments" class="pro-appointments">
+          <p class="muted">Todavía no tenés solicitudes.</p>
+        </div>
+      </article>
+
+      <article class="panel pro-profile-panel">
+        <p class="eyebrow">— PERFIL PÚBLICO</p>
+        <h2>Tu presentación</h2>
+
+        <p class="muted">
+          Completá tu especialidad, descripción, modalidad,
+          días y horarios para que la administración pueda revisar tu solicitud.
+        </p>
+
+        <div class="pro-profile-summary" id="proProfileSummary">
+          <b id="proDashboardSpecialty">Especialidad no definida</b>
+          <span id="proDashboardAvailability">
+            Configurá tus días y horarios desde Mi perfil.
+          </span>
+        </div>
+
+        <a class="btn primary wide" href="perfil.html">
+          Editar mi perfil y disponibilidad
+        </a>
+
+        <p class="fineprint">
+          Tu perfil no será visible hasta que la administración lo apruebe.
+        </p>
+      </article>
+
+    </div>
+
+    <p class="fineprint">
+      En esta versión las solicitudes se guardan en el navegador
+      donde se creó la reserva. Para recibir solicitudes de otros
+      dispositivos y enviar correos reales se necesita un backend
+      y un proveedor de correo.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <b>ZenPause</b>
+  <span>© 2026 ZenPause · Tu bienestar digital importa.</span>
+  <a href="instalar.html">Instalar app</a>
+  <a href="inicio.html">Volver al inicio ↑</a>
+</footer>
+
+<!-- AUTENTICACIÓN -->
+<dialog id="authDialog" class="auth-dialog">
+
+  <button class="close" data-close-auth aria-label="Cerrar">×</button>
+
+  <div class="dialogbrand">
+    <img src="../assets/icon-192.png" alt="">
+    <b>ZenPause</b>
+  </div>
+
+  <p class="eyebrow">TU BIENESTAR DIGITAL</p>
+  <h2 id="authTitle">Ingresar a tu cuenta</h2>
+
+  <div class="role-switch">
+    <button type="button" class="on" data-auth-role="user">Usuario común</button>
+    <button type="button" data-auth-role="pro">Profesional</button>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="on" data-auth-mode="login">Iniciar sesión</button>
+    <button type="button" data-auth-mode="register">Crear cuenta</button>
+  </div>
+
+  <form id="authForm">
+
+    <label class="register-only hidden">
+      Nombre completo
+      <input id="authName" autocomplete="name">
+    </label>
+
+    <label class="pro-only hidden register-only">
+      Especialidad
+      <input id="authSpecialty" placeholder="Ej. Psicología">
+    </label>
+
+    <label>
+      Correo electrónico
+      <input id="authEmail" type="email" autocomplete="email" required>
+    </label>
+
+    <label>
+      Contraseña
+      <input id="authPassword" type="password" minlength="8"
+        autocomplete="current-password" required>
+    </label>
+
+    <p class="register-only hidden fineprint">
+      Al menos 8 caracteres, una mayúscula y un número.
+    </p>
+
+    <label class="register-only hidden">
+      Repetir contraseña
+      <input id="authConfirm" type="password" minlength="8"
+        autocomplete="new-password">
+    </label>
+
+    <p id="authMessage" class="form-message" aria-live="polite"></p>
+
+    <button class="btn primary wide" id="authSubmit">
+      Iniciar sesión
+    </button>
+  </form>
+
+  <p class="fineprint">
+    Las cuentas se guardan localmente en esta versión.
+    Los perfiles profesionales se publican automáticamente al completar y guardar sus datos.
+  </p>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/app.js"></script>
+
+</body>
+</html>
